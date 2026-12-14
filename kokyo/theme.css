@@ -1,0 +1,2 @@
+:root{--acc:#1f6f6b;--acc-soft:#e0f0ee}
+@media (prefers-color-scheme:dark){:root{--acc:#7fd1c6;--acc-soft:#1c3a37}}
