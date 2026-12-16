@@ -8,7 +8,7 @@ Drill({key:'koumin-mix-v1',app:'mix',prefix:'koumin',title:'公民 総合',hubNa
  sub:'公共・倫理・政治経済をまぜて解く',
  rule:'<b>科目をまたいで復習</b>　3科目の問題をまぜて出題します。科目でしぼることもできます。学習記録は、各科目のドリルと共通です。',
  src:'範囲：公共・倫理・政治・経済（各科目のドリルと同じ問題）。問題と解説は新しく作成しています。',
- T,MODES:['term','who','cause','case','cls','diff','seigo','flow','fig','shiryo','people','calc'],Q,
+ T,MODES:['term','who','cause','case','cls','diff','seigo','flow','fig','shiryo','people','calc','ctsrc','ctab','ctfig','cttalk'],Q,
  loadP,saveP,resetMsg:'3科目すべての学習記録を消します（各科目のドリルの記録も消えます）。よろしいですか？',
  filterLabel:'科目でしぼる',
  filters:[['all','全部'],...SUBJ.map(x=>[x[0],x[1]])]});

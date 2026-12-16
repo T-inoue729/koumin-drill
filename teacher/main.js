@@ -8,7 +8,7 @@ const {Q,T,SUBJ}=A;
 const EN=Object.fromEntries(SUBJ);
 const KEY='koumin-teacher-v1',PER=12;
 const SRC={term:'TERMS',who:'TERMS',cause:'CA / CAX',case:'CASE',cls:'CLS',diff:'DIFF',seigo:'STMT',flow:'FLOW',fig:'FLOW / TBL',shiryo:'SRC',people:'PEOPLE',calc:'CALC'};
-const where=q=>{const f=q.f+'/data.js の ';if(q.t==='fig')return f+(q.id.split(':').pop().startsWith('f')?'FLOW':'TBL');return f+(SRC[q.t]||'')};
+const where=q=>{if(q.ct)return 'ctdata/'+q.f+'.js の '+(q.id.split(':').pop());const f=q.f+'/data.js の ';if(q.t==='fig')return f+(q.id.split(':').pop().startsWith('f')?'FLOW':'TBL');return f+(SRC[q.t]||'')};
 let S=LS(KEY,{}),flt={era:'all',t:'all',st:'all',q:''},pg=0;
 const save=()=>setLS(KEY,S);
 const st=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();

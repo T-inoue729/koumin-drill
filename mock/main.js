@@ -12,7 +12,7 @@ const QB=Object.fromEntries(Q.map(q=>[q.id,q]));
 const SH={};
 const RUN='koumin-mock-run',HIST='koumin-mock-hist',SET='koumin-mock-set';
 /* 共通テストらしく、史料・時期・並べ替え・文化・図を多めに */
-const WT={seigo:4,shiryo:3,fig:3,case:3,calc:2,flow:2,cause:2,cls:1,diff:1,people:1,term:1,who:0};
+const WT={seigo:4,shiryo:3,fig:3,ctsrc:4,ctab:3,ctfig:5,cttalk:3,case:3,calc:2,flow:2,cause:2,cls:1,diff:1,people:1,term:1,who:0};
 let st=LS(SET,{range:'all',n:30}),R=LS(RUN,null),tmr=null;
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
