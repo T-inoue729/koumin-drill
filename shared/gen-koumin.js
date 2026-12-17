@@ -24,7 +24,6 @@ const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retur
 const LET='アイウエ';
 const opt=(a,...pools)=>uq(pools.flatMap(p=>shuf(p))).filter(x=>x!==a).slice(0,3);
 const O=typeof CAX!=='undefined'?CAX:[];
-const has=n=>typeof globalThis[n]!=='undefined'||(()=>{try{return typeof eval(n)!=='undefined'}catch(e){return false}})();
 /* 用語 */
 TERMS.forEach((t,i)=>{
  const same=TERMS.filter(o=>o!==t&&o[0]===t[0]&&o[2]!==t[2]),rest=TERMS.filter(o=>o!==t&&o[0]!==t[0]&&o[2]!==t[2]);
@@ -36,7 +35,7 @@ TERMS.forEach((t,i)=>{
 /* 理由・しくみ・影響 */
 CA.forEach((c,i)=>Q.push({id:'c'+i,t:'cause',f:c[0],p:c[1],a:c[2],d:c[3],x:O[i]?Object.fromEntries(c[3].map((o,j)=>[o,O[i][j]||''])):{},why:c[4]}));
 /* 事例にあてはめる [theme,事例,問い,正解,[誤答3],解説,(誤答の説明3)] */
-if(has('CASE'))CASE.forEach((c,i)=>Q.push({id:'e'+i,t:'case',f:c[0],p:`<div class="ex">${c[1]}</div><div class="sub">${c[2]}</div>`,a:c[3],d:c[4],x:c[6]?Object.fromEntries(c[4].map((o,j)=>[o,c[6][j]||''])):{},why:c[5]}));
+if(typeof CASE!=='undefined')CASE.forEach((c,i)=>Q.push({id:'e'+i,t:'case',f:c[0],p:`<div class="ex">${c[1]}</div><div class="sub">${c[2]}</div>`,a:c[3],d:c[4],x:c[6]?Object.fromEntries(c[4].map((o,j)=>[o,c[6][j]||''])):{},why:c[5]}));
 /* 見分け */
 DIFF.forEach((g,gi)=>{const f=g[0],items=g[1],all=items.map(it=>`<b>${it[0]}</b>：${it[1].join('／')}`).join('<br>');
  items.forEach((it,ii)=>it[1].forEach((st,si)=>{
@@ -47,7 +46,7 @@ DIFF.forEach((g,gi)=>{const f=g[0],items=g[1],all=items.map(it=>`<b>${it[0]}</b>
    x:Object.fromEntries(others.map(o=>[o[0],`<b>${o[0]}</b>の特徴：${o[1].join('／')}`])),why:all});
  }))});
 /* 分類 [theme,タイトル,[[分類名,[例…]],…]] */
-if(has('CLS'))CLS.forEach((g,gi)=>{const [f,title,cats]=g,all=cats.map(c=>`<b>${c[0]}</b>：${c[1].join('、')}`).join('<br>');
+if(typeof CLS!=='undefined')CLS.forEach((g,gi)=>{const [f,title,cats]=g,all=cats.map(c=>`<b>${c[0]}</b>：${c[1].join('、')}`).join('<br>');
  cats.forEach((c,ci)=>c[1].forEach((it,ii)=>{
   const oc=cats.filter((_,j)=>j!==ci);
   const ocx=oc.slice();
@@ -60,7 +59,7 @@ if(has('CLS'))CLS.forEach((g,gi)=>{const [f,title,cats]=g,all=cats.map(c=>`<b>${
    x:Object.fromEntries(od.map(o=>[o,`これは<b>${by[o]}</b>の例です。`])),why:all});
  }))});
 /* 正誤判断 [theme,話題,[[文,true|false,解説],…]] */
-if(has('STMT'))STMT.forEach((g,gi)=>{const [f,topic,ss]=g,N=ss.length;
+if(typeof STMT!=='undefined')STMT.forEach((g,gi)=>{const [f,topic,ss]=g,N=ss.length;
  const mark=s=>s[1]?'<b class="ok">○</b>':'<b class="ng">×</b>';
  const whyAll=ss.map((s,k)=>`${mark(s)}　${s[0]}<br><span class="sub">${s[2]}</span>`).join('<br>');
  /* ア・イの組合せ */
@@ -95,7 +94,7 @@ const flowSvg=(nodes,hide,reveal)=>{
   else s+=`<text class="nm" x="16" y="${y+H/2+5}">${n[0]}</text><text class="pt" x="${W-14}" y="${y+H/2+4}" text-anchor="end">${n[1]||''}</text>`;
   if(i<nodes.length-1){const x=W/2,y1=y+H+2,y2=y+H+G-3;s+=`<path class="ar" d="M${x} ${y1} V${y2-4}"/><path class="ah" d="M${x-5} ${y2-6} L${x} ${y2} L${x+5} ${y2-6} Z"/>`}
  });return s+'</svg>'};
-const FL=has('FLOW')?FLOW:[];
+const FL=typeof FLOW!=='undefined'?FLOW:[];
 const FN={};FL.forEach(f=>f[2].forEach((n,i)=>FN[n[0]]=[f[1],i,n[1]]));
 FL.forEach((f,fi)=>{const list=f[2],M=list.length;
  for(let s=0;s+4<=M;s++){
@@ -114,7 +113,7 @@ FL.forEach((f,fi)=>{const list=f[2],M=list.length;
  });
 });
 /* 条文・資料 [theme,資料名,'原文'|'要約',本文,空欄の答え,[誤答3],解説] */
-if(has('SRC')){
+if(typeof SRC!=='undefined'){
  const SRCT=[...new Set(SRC.map(s=>s[1]))],SRCW={};SRC.forEach(s=>{SRCW[s[1]]=SRCW[s[1]]||s[6]});
  SRC.forEach((s,i)=>{const [f,title,kind,text,blank,wr,why]=s,lab=kind==='原文'?'条文・資料（原文の一部）':'資料（内容を要約）';
   const bold=text.replace('（　　）',`<b>${blank}</b>`).replace('（　　　）',`<b>${blank}</b>`),plain=text.replace('（　　）',blank).replace('（　　　）',blank);
@@ -124,7 +123,7 @@ if(has('SRC')){
  });
 }
 /* 人物・思想 [theme,人物,立場・学派,主張,著作(空でも可)] */
-if(has('PEOPLE')){
+if(typeof PEOPLE!=='undefined'){
  const PN={};PEOPLE.forEach(p=>PN[p[1]]=p);
  PEOPLE.forEach((p,i)=>{const [f,name,grp,claim,work]=p;
   const oth=PEOPLE.filter(o=>o!==p&&o[3]!==claim),sg=o=>o[2]===grp?0:o[0]===f?1:2,ord=oth.slice().sort((a,b)=>sg(a)-sg(b)||Math.random()-.5);
@@ -138,7 +137,7 @@ if(has('PEOPLE')){
  });
 }
 /* 表の空欄 [theme,タイトル,[列見出し],[[行見出し,[セル…]],…]] */
-if(has('TBL')){
+if(typeof TBL!=='undefined'){
  const tbHtml=(tb,hr,hc,reveal)=>`<table class="mx"><thead><tr><th></th>${tb[2].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tb[3].map((r,i)=>`<tr><th>${r[0]}</th>${r[1].map((c,j)=>{const hid=i===hr&&j===hc;return `<td${hid?` class="${reveal?'rv':'hq'}"`:''}>${hid&&!reveal?'？':c}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
  TBL.forEach((tb,ti)=>tb[3].forEach((r,i)=>r[1].forEach((cell,j)=>{
   const col=tb[3].filter((_,k)=>k!==i).map(x=>x[1][j]),row=r[1].filter((_,k)=>k!==j),rest=TBL.filter(o=>o!==tb&&o[0]===tb[0]).flatMap(o=>o[3].flatMap(x=>x[1]));
@@ -148,7 +147,7 @@ if(has('TBL')){
  })));
 }
 /* 計算・数値：関数が、乱数から問題を作る。fn(R)→{p,a,d:[誤答3],why,x?} */
-if(has('CALC'))CALC.forEach((c,ci)=>{const seen=new Set();
+if(typeof CALC!=='undefined')CALC.forEach((c,ci)=>{const seen=new Set();
  for(let s=1;s<=8;s++){const r=rng(hs(c[1])+s*977),R={int:(a,b)=>a+Math.floor(r()*(b-a+1)),pick:a=>a[Math.floor(r()*a.length)],sh:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}};
   let g;try{g=c[2](R)}catch(e){continue}if(!g||seen.has(g.p))continue;seen.add(g.p);
   Q.push({id:'k'+ci+'-'+s,t:'calc',f:c[0],p:g.p,a:g.a,d:g.d,x:g.x||{},why:g.why});

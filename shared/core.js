@@ -159,6 +159,5 @@ function Drill(cfg){
    let n=0;for(const id of Object.keys(o.p)){const a=P[id],b=o.p[id];if(!a||(b.s||0)>(a.s||0)){P[id]=b;n++}}saveP();
    $('bkm').textContent=n?`${n}問分の記録を読み込みました`:'新しく追加する記録はありませんでした';setTimeout(home,900)};
  }
- Drill.cur=()=>run&&run.cur; // 動作確認用
  home();
 }
