@@ -1,5 +1,5 @@
 :root{--acc:#2f4858;--acc-soft:#e1eaf0}@media (prefers-color-scheme:dark){:root{--acc:#9bb8cc;--acc-soft:#1f2c36}}
-.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.seg button{flex:1;min-width:64px;padding:9px 6px;border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.seg button{flex:1;min-width:64px;padding:9px 6px;border:1.5px solid var(--line);background:var(--card);color:inherit;border-radius:10px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .seg button small{display:block;font-weight:400;font-size:11px;opacity:.85}
 .mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--paper);padding:8px 0;z-index:5}
 .tm{font-variant-numeric:tabular-nums;font-weight:900;font-size:18px;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;background:var(--card)}.tm.low{color:var(--red);border-color:var(--red)}

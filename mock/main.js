@@ -57,7 +57,7 @@ function home(){
  <p class="foot">結果は、各科目のドリルの学習記録にも反映されます。まちがえた問題は、各ドリルの「復習」に出ます。</p>`;
  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{st.range=b.dataset.r;setLS(SET,st);home()});
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{st.n=+b.dataset.n;setLS(SET,st);home()});
- $('go').onclick=()=>start();
+ $('go').onclick=()=>{if(!R||confirm('途中のテストは消えます。新しいテストを始めますか？'))start()};
  if(R){$('rs').onclick=()=>quiz();$('rd').onclick=()=>{if(confirm('途中のテストを破棄します。よろしいですか？')){R=null;try{localStorage.removeItem(RUN)}catch(e){}home()}}}
 }
 function start(){
@@ -71,6 +71,7 @@ function quiz(){
  const left=()=>R.limit-(Date.now()-R.start)/1000;
  if(left()<=0){finish(true);return}
  const it=R.items[R.i],q=QB[it.id],N=R.items.length;
+ const keep=app.dataset.q===R.start+':'+R.i&&$('tm')?window.scrollY:0;app.dataset.q=R.start+':'+R.i;
  app.innerHTML=`<div class="mk-top"><button class="back" id="ex">◀ 中断</button><span class="tm" id="tm">${fmt(left())}</span><span>${R.i+1} / ${N}</span></div>
  <div class="nav">${R.items.map((x,i)=>`<button data-j="${i}" class="${x.ans!=null?'done':''}${i===R.i?' cur':''}${x.flag?' fl':''}">${i+1}</button>`).join('')}</div>
  <div class="qbox"><div class="qtext">${q.p}</div>${q.pf?`<div class="figbox">${q.pf}</div>`:''}</div>
@@ -88,7 +89,7 @@ function quiz(){
  const sub=()=>{const u=R.items.filter(x=>x.ans==null).length,f=R.items.filter(x=>x.flag).length;if(confirm(`提出します。${u?`まだ答えていない問題が${u}問あります。`:''}${f?`見直し印が${f}問に付いています。`:''}よろしいですか？`))finish(false)};
  if($('sb'))$('sb').onclick=sub;$('sb2').onclick=sub;
  $('ex').onclick=()=>{if(confirm('いったん中断します。時間は進みつづけます。ホームに戻りますか？'))home()};
- window.scrollTo(0,0);
+ window.scrollTo(0,keep);
 }
 function finish(timeup){
  clearInterval(tmr);

@@ -86,12 +86,14 @@ if(typeof STMT!=='undefined')STMT.forEach((g,gi)=>{const [f,topic,ss]=g,N=ss.len
 });
 /* 手順・順序：4つずつの窓／流れ図の空欄 [theme,タイトル,[[名前,補足],…]] */
 const flowSvg=(nodes,hide,reveal)=>{
- const W=320,H=44,G=20,h=nodes.length*(H+G)-G+4;
+ const wd=(t,f)=>[...String(t||'')].reduce((a,c)=>a+(c.charCodeAt(0)<256?.6:1),0)*f;
+ const two=nodes.some(n=>wd(n[0],15)+wd(n[1],11)>272);
+ const W=320,H=two?52:44,G=20,h=nodes.length*(H+G)-G+4;
  let s=`<svg class="fig" viewBox="0 0 ${W} ${h}" role="img" aria-label="流れ図">`;
  nodes.forEach((n,i)=>{const y=i*(H+G)+2,q=i===hide,cls=q?(reveal?'na':'nq'):'nb';
   s+=`<rect class="${cls}" x="4" y="${y}" width="${W-8}" height="${H}" rx="9"/>`;
   if(q&&!reveal)s+=`<text class="qm" x="${W/2}" y="${y+H/2+8}" text-anchor="middle">？</text>`;
-  else s+=`<text class="nm" x="16" y="${y+H/2+5}">${n[0]}</text><text class="pt" x="${W-14}" y="${y+H/2+4}" text-anchor="end">${n[1]||''}</text>`;
+  else{const d=two&&n[1];s+=`<text class="nm" x="16" y="${y+H/2+(d?-3:5)}"${wd(n[0],15)>292?' textLength="292" lengthAdjust="spacingAndGlyphs"':''}>${n[0]}</text><text class="pt" x="${W-14}" y="${y+H/2+(d?17:4)}" text-anchor="end">${n[1]||''}</text>`}
   if(i<nodes.length-1){const x=W/2,y1=y+H+2,y2=y+H+G-3;s+=`<path class="ar" d="M${x} ${y1} V${y2-4}"/><path class="ah" d="M${x-5} ${y2-6} L${x} ${y2} L${x+5} ${y2-6} Z"/>`}
  });return s+'</svg>'};
 const FL=typeof FLOW!=='undefined'?FLOW:[];

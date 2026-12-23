@@ -1,5 +1,5 @@
-:root{--paper:#f7f3ea;--grid:rgba(120,90,40,.07);--card:#fff;--soft:#f1ead8;--ink:#2a2118;--muted:#6b5f4f;--line:#ddd2bb;--acc:#9c3a2e;--acc-soft:#f6e3df;--green:#1d8656;--green-soft:#dcf1e6;--red:#b3261e;--red-soft:#fbe2df;--blue:#2350b0}
-@media (prefers-color-scheme:dark){:root{--paper:#17130f;--grid:rgba(255,220,160,.05);--card:#211b15;--soft:#2b231b;--ink:#efe6d6;--muted:#aa9d88;--line:#3a3025;--acc:#e08a7c;--acc-soft:#3b2420;--green:#5fd19a;--green-soft:#173326;--red:#ff8d84;--red-soft:#3d1f1c;--blue:#86a9ff}}
+:root{--paper:#f7f3ea;--grid:rgba(120,90,40,.07);--card:#fff;--soft:#f1ead8;--ink:#2a2118;--muted:#6b5f4f;--line:#ddd2bb;--acc:#9c3a2e;--acc-soft:#f6e3df;--green:#1d8656;--green-soft:#dcf1e6;--red:#b3261e;--red-soft:#fbe2df;--blue:#2350b0;--on-acc:#fff;--c1:#3566ad;--c2:#ad5612;--c3:#2b764c;--c4:#74509f;--c5:#5b6470;--c6:#a8365a}
+@media (prefers-color-scheme:dark){:root{--paper:#17130f;--grid:rgba(255,220,160,.05);--card:#211b15;--soft:#2b231b;--ink:#efe6d6;--muted:#aa9d88;--line:#3a3025;--acc:#e08a7c;--acc-soft:#3b2420;--green:#5fd19a;--green-soft:#173326;--red:#ff8d84;--red-soft:#3d1f1c;--blue:#86a9ff;--on-acc:#14110e;--c1:#7aa7ee;--c2:#eea15f;--c3:#6cc495;--c4:#b79ae0;--c5:#b7bfca;--c6:#ec86a6}}
 /* 共通：各ドリルの色は theme.css の --acc / --acc-soft だけで変える */
 *{box-sizing:border-box}
 body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.7;-webkit-text-size-adjust:100%}
@@ -16,7 +16,7 @@ h2{font-size:15px;color:var(--muted);margin:22px 0 8px}
 .pill{display:inline-block;border-radius:999px;padding:0 10px;font-weight:700;color:#fff;font-size:12px}
 .r1{background:#b3261e}.r2{background:#1f5fae}.r3{background:#1d8656}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.big{flex:1;min-width:140px;border:0;background:var(--acc);color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.big{flex:1;min-width:140px;border:0;background:var(--acc);color:var(--on-acc);border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
 .row2 .big{margin-top:0}
 #nx{width:100%}
 .big.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
@@ -77,7 +77,7 @@ textarea{width:100%;font:12px monospace;padding:8px;border:1.5px solid var(--lin
 #pend{font-weight:700;color:var(--acc)}
 .card:disabled{opacity:.5;cursor:default}
 
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px}.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:14px}.chip.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 
 /* ---- 図・比較表示 ---- */
 .figbox{margin-top:8px}
@@ -116,10 +116,11 @@ span.c{display:inline-block;width:14px;min-width:14px;height:14px;margin:0 3px 0
 .ctfig{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 8px 6px;margin:8px 0}
 .ctft{font-size:13px;font-weight:700;margin:0 0 4px}.ctfn{font-size:11px;color:var(--muted);margin-top:3px}
 .ctleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:4px}.ctleg i,.ctsb i{display:inline-block}.ctleg i{width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.ctscroll{overflow-x:auto}.ctt{border-collapse:collapse;width:100%;font-size:12.5px}.ctt th,.ctt td{border:1px solid var(--line);padding:4px 6px;text-align:center;line-height:1.5}.ctt thead th{background:var(--soft)}.ctt tbody th{text-align:left;background:var(--soft);font-weight:700}
-.ctsr{display:flex;align-items:center;gap:6px;margin:4px 0}.ctsl{flex:none;width:5.5em;font-size:12px}.ctsb{flex:1;display:flex;height:24px;border-radius:4px;overflow:hidden}.ctsb i{height:24px;line-height:24px;font-size:11px;font-style:normal;color:#fff;text-align:center;overflow:hidden}
+.ctscroll{overflow-x:auto}.ctt{border-collapse:collapse;width:100%;font-size:12.5px}.ctt th,.ctt td{border:1px solid var(--line);padding:4px 6px;text-align:center;line-height:1.5}.ctt .nw{white-space:nowrap}.ctt thead th{background:var(--soft)}.ctt tbody th{text-align:left;background:var(--soft);font-weight:700}
+.ctsr{display:flex;align-items:center;gap:6px;margin:4px 0}.ctsl{flex:none;width:5.5em;font-size:12px}.ctsb{flex:1;display:flex;height:24px;border-radius:4px;overflow:hidden}.ctsb i+i{box-shadow:inset 1px 0 0 var(--card)}.ctsb i{height:24px;line-height:24px;font-size:12px;font-weight:700;font-style:normal;color:var(--on-acc);text-align:center;overflow:hidden}
 
 /* まちがえた理由タグ */
 .wtag{margin:10px 0 4px;padding:8px 10px;border:1px dashed var(--line);border-radius:10px}.wtag small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-.wtag div{display:flex;flex-wrap:wrap;gap:6px}.wtag button{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wtag button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.wtag button:disabled:not(.on){opacity:.45}
+.wtag div{display:flex;flex-wrap:wrap;gap:6px}.wtag button{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wtag button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}.wtag button:disabled:not(.on){opacity:.45}
 .wtg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.wtg span{flex:1;min-width:70px;text-align:center;font-size:12px;padding:6px 4px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.wtg b{display:block;font-size:20px}
+.ctchart{width:100%;height:auto;display:block;color:var(--ink);overflow:visible}.ctchart .hl{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;font-weight:700}.ctleg svg{margin-right:4px;vertical-align:-1px}

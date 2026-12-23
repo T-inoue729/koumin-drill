@@ -29,6 +29,8 @@ items.forEach((it,n)=>{
    if(f.type==='stack'&&f.series&&f.labels&&f.labels.some((_,i)=>Math.abs(f.series.reduce((a,s)=>a+s.v[i],0)-100)>0.51))E(w+' stackの合計が100でない');}}}
  else if(it.fig)E(w+' fig は k:fig のときだけ');
 });
+items.forEach(it=>{if(/(^|[。、])(選択肢の?)?[0-3]([・〜][0-3])*(は|も)|[0-3]も誤/.test(it.why||''))E(it.id+' 解説で選択肢を番号で指している（順番は毎回入れ替わる）');
+ if(it.fig&&it.fig.series&&it.fig.series.length>6)E(it.id+' グラフの系列は6つまで（色が足りない）')});
 const Q=ctCompile(items,{areas:AREA});
 console.log(name,'items',items.length,'種類',JSON.stringify(cnt),'分野',JSON.stringify(ac),'fixedの正解位置',fixedAns.join(','));
 if(err.length){console.log('ERRORS',err.length);err.slice(0,40).forEach(e=>console.log(' ',e));process.exit(1)}else console.log('ALL OK',Q.length);
